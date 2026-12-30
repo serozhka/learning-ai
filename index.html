@@ -27,6 +27,8 @@ button{font:500 .92rem "Golos Text",system-ui,sans-serif;background:var(--card);
 button.primary,button[aria-pressed="true"]{background:var(--a);border-color:var(--a);color:var(--on)}
 .cta{display:inline-block;background:var(--a);color:var(--on);border-radius:6px;padding:8px 12px;font-weight:500;font-size:.92rem;text-decoration:none}
 .cta:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+textarea{box-sizing:border-box;width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.quiz #words button{display:inline-block;width:auto}
 .stat{font:.85rem "JetBrains Mono",monospace;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
 progress{width:100%;height:8px;accent-color:var(--a)}
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
@@ -68,6 +70,7 @@ dl{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:10px 20p
 <p class="muted" id="ptext"></p>
 <progress id="prog" max="6" value="0" aria-label="Пройдено уроков"></progress>
 <div id="lessons"></div>
+<div class="row"><button id="wipe">Сбросить прогресс</button></div>
 
 <h2>Словарь</h2>
 <dl>
@@ -92,7 +95,7 @@ const L=[
 let done={};try{done=JSON.parse(localStorage.getItem("done"))||{}}catch(e){}
 if(typeof done!=="object")done={};
 const box=document.getElementById("lessons");
-function progress(){const n=L.filter((_,i)=>done[i]).length;prog.value=n;ptext.textContent="Пройдено "+n+" из "+L.length+". Урок засчитывается после верного ответа."}
+function progress(){const n=L.filter((_,i)=>done[i]).length;prog.value=n;ptext.textContent=n===L.length?"Все "+n+" уроков пройдены. Поздравляем!":"Пройдено "+n+" из "+L.length+". Урок засчитывается после верного ответа."}
 L.forEach((l,i)=>{
 const d=document.createElement("details");if(!i)d.open=true;
 d.innerHTML=`<summary><span class="n">${i+1}</span><span>${l[0]}</span><span class="done">${done[i]?"✓":""}</span></summary><div class="body">${l[1]}<div class="quiz"><b>${l[2]}</b><div></div><p role="status"></p></div></div>`;
@@ -104,6 +107,20 @@ out.textContent=ok?"Верно. "+l[5]:"Пока нет. Перечитайте 
 if(ok){done[i]=1;d.querySelector(".done").textContent="✓";try{localStorage.setItem("done",JSON.stringify(done))}catch(e){}progress()}};opts.appendChild(b)});
 box.appendChild(d)});
 progress();
+
+const demo=document.createElement("div");demo.className="quiz";
+demo.innerHTML=`<b>Опыт: угадай следующее слово</b><p>Эта крошечная «модель» считает, какие слова идут друг за другом в тексте ниже. Измените текст и посмотрите, как изменятся подсказки. Она помнит только одно предыдущее слово, а большие модели учитывают гораздо больше текста.</p><textarea id="corpus" rows="4" aria-label="Текст для обучения">кот любит молоко. кот любит спать. кот ловит мышь. собака любит гулять. собака любит кость.</textarea><p id="phrase" role="status"></p><div id="words" class="row"></div><div class="row"><button id="again">Начать фразу заново</button></div>`;
+box.children[3].querySelector(".body .quiz").before(demo);
+let said=[];
+function suggest(){
+const t=corpus.value.toLowerCase().match(/[a-zа-яё0-9-]+|[.!?]/gi)||[],last=said[said.length-1]||".",n=new Map();
+t.forEach((x,i)=>{const prev=i?t[i-1]:".";if(/[.!?]/.test(prev)===/[.!?]/.test(last)&&(/[.!?]/.test(last)||prev===last)&&!/[.!?]/.test(x))n.set(x,(n.get(x)||0)+1)});
+const total=[...n.values()].reduce((a,b)=>a+b,0);
+phrase.textContent=said.length?"Фраза: "+said.join(" "):"Выберите первое слово:";
+words.textContent=total?"":"Модель не знает, чем продолжить.";
+[...n].sort((a,b)=>b[1]-a[1]).slice(0,5).forEach(([w,c])=>{const b=document.createElement("button");b.textContent=w+" · "+Math.round(100*c/total)+"%";b.onclick=()=>{said.push(w);suggest()};words.appendChild(b)})}
+again.onclick=()=>{said=[];suggest()};corpus.oninput=again.onclick;suggest();
+wipe.onclick=()=>{done={};try{localStorage.removeItem("done")}catch(e){}box.querySelectorAll(".done").forEach(x=>x.textContent="");box.querySelectorAll(".quiz button").forEach(x=>x.classList.remove("right","wrong"));box.querySelectorAll(".quiz>p[role=status]:not(#phrase)").forEach(x=>x.textContent="");progress()};
 
 const cv=document.getElementById("cv"),g=cv.getContext("2d");
 let pts,w,steps,cls=0,timer=null;
