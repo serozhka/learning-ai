@@ -54,11 +54,33 @@ dl{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:10px 20p
 .top a{color:var(--muted);text-decoration:none;font-size:.95rem}.top a:hover{color:var(--fg);text-decoration:underline}
 h2{font-size:1.6rem;margin-top:64px;padding-top:24px;border-top:2px solid var(--fg)}
 h1{font-size:clamp(2rem,5vw,3rem)}
+/* украшения */
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(max-width:520px){html{scroll-padding-top:104px}}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:0 2px 12px rgb(0 0 0/.08)}
+#bar{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--b);transform:scaleX(0);transform-origin:left}
+.top a{border-bottom:2px solid transparent;padding-bottom:2px}.top a:hover{text-decoration:none;border-color:var(--line)}
+.top a[aria-current]{color:var(--fg);border-color:var(--b)}
+.hero>.quiz{margin:0;padding:24px;box-shadow:0 16px 40px rgb(20 40 70/.14);border-top:4px solid var(--a)}
+button,.cta,summary,.quiz{transition:background-color .2s,border-color .2s,box-shadow .2s,transform .2s,color .2s}
+button:hover,.cta:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgb(20 40 70/.16);border-color:var(--a)}
+details{background:var(--card);border:1px solid var(--line);border-radius:3px;margin-top:10px;padding-inline:16px}
+details:last-of-type{border-bottom:1px solid var(--line)}
+details[open]{border-left:4px solid var(--a);box-shadow:0 8px 24px rgb(20 40 70/.1)}
+summary:hover{color:var(--a)}
+details .quiz{background:var(--bg)}
+details[open]>.body{animation:rise .35s ease-out}
+@keyframes rise{from{transform:translateY(8px);opacity:.4}to{transform:none;opacity:1}}
+progress{appearance:none;border:0;border-radius:99px;overflow:hidden;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--a);transition:width .4s}progress::-moz-progress-bar{background:var(--a)}
+#up{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--a);color:var(--on);border-color:var(--a)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 
 </head>
 <body>
-<header class="top"><nav aria-label="Разделы"><strong>Первый нейрон</strong><a href="#course">Курс</a><a href="#practice">Практика</a><a href="#test">Тест</a><a href="#glossary">Словарь</a></nav></header>
+<header class="top"><nav aria-label="Разделы"><strong>Первый нейрон</strong><a href="#course">Курс</a><a href="#practice">Практика</a><a href="#test">Тест</a><a href="#glossary">Словарь</a></nav><div id="bar" aria-hidden="true"></div></header>
+<button id="up" hidden>Наверх</button>
 <main class="wrap">
 <section class="hero">
 <div>
@@ -203,6 +225,16 @@ count.textContent="Изучено примеров: "+seen+" из "+M.length;pre
 function learn(c){const x=bank[c];x.n++;stems(M[seen]).forEach(k=>{x.w.set(k,(x.w.get(k)||0)+1);x.total++});seen++;show()}
 function restart(){seen=0;bank=[0,1].map(()=>({n:0,total:0,w:new Map()}));show()}
 isSpam.onclick=()=>learn(0);isHam.onclick=()=>learn(1);forget.onclick=restart;probe.oninput=predict;restart();
+
+const links=[...document.querySelectorAll(".top a")];
+function onScroll(){
+const max=document.documentElement.scrollHeight-innerHeight;
+bar.style.transform="scaleX("+(max>0?Math.min(1,scrollY/max):0)+")";
+up.hidden=scrollY<600;
+let now=null;links.forEach(a=>{if(document.querySelector(a.hash).getBoundingClientRect().top<120)now=a});
+links.forEach(a=>a===now?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
+up.onclick=()=>scrollTo({top:0});onScroll();
 </script>
 </body>
 </html>
