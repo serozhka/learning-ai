@@ -61,10 +61,26 @@ h1{font-size:clamp(44px,5.4vw,70px);line-height:1.02;--l:1.02em;background:linea
 .leaf{position:relative;padding:36px clamp(20px,2.4vw,32px) 28px;box-shadow:0 14px 26px rgb(0 0 0/.28)}
 .leaf::before{content:"";position:absolute;top:-15px;left:50%;width:120px;height:32px;margin-left:-60px;background:#f3e3a2;opacity:.88;rotate:-2deg}
 .leaf .hand{font-size:32px;line-height:36px;display:block}
-.leaf #msg{font-size:20px;line-height:28px;min-height:56px;margin-top:10px}
-.leaf #count{margin:12px 0 24px}
-#labels button{flex:1 1 150px}
-#verdict{min-height:78px;margin-top:12px}
+.mail{position:relative;margin-top:12px;padding:30px 18px 14px;background:var(--paper);border:2px solid var(--ink);border-radius:4px}
+.mail svg{position:absolute;left:0;top:0;width:100%;height:24px;color:var(--ink)}
+#msg{font-size:20px;line-height:28px;min-height:56px;display:grid;align-items:center;text-align:center;max-width:none}
+#labels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+#labels button{--k:var(--ok);display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px;padding:6px 14px;text-align:left;line-height:20px;color:var(--k);border-color:var(--k);box-shadow:0 calc(min(var(--n,0),6)*2px) 0 -1px color-mix(in srgb,var(--k) 45%,var(--paper))}
+#labels #isSpam{--k:var(--red)}
+#labels button:hover:enabled{background:color-mix(in srgb,var(--k) 12%,var(--paper))}
+#labels button:disabled{cursor:default}
+#labels i{font:700 40px/44px Caveat,cursive}
+.learn{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:24px 0 22px}
+#ticks{display:flex;gap:5px}
+#ticks i{width:16px;height:16px;border:2px solid var(--ink);border-radius:50%;background:var(--paper)}
+#ticks .s{background:var(--red);border-color:var(--red)}#ticks .h{background:var(--ok);border-color:var(--ok)}
+#probe{margin-top:6px;font-size:18px}
+.scale{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:20px;font-weight:700;font-size:15px}
+.scale span:first-child{color:var(--ok)}.scale span:last-child{color:var(--red)}
+.scale div{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--ok),var(--grid) 50%,var(--red))}
+#needle{position:absolute;top:50%;left:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:var(--paper);border:4px solid var(--ink);transition:left .35s}
+.scale.off div{background:var(--grid)}.scale.off #needle{border-color:var(--muted)}
+#verdict{min-height:52px;margin:16px 0 12px}
 
 /* маршрут */
 #prog{appearance:none;display:block;width:100%;height:14px;margin-top:16px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--paper)}
@@ -173,11 +189,12 @@ dl{display:block}dt{border:0;padding:16px 0 2px}dd{padding:0 0 16px 14px;border-
 </div>
 <div class="leaf sq">
 <b class="hand">Шаг 1. Покажите примеры</b>
-<p id="msg" role="status"></p>
-<div class="row" id="labels"><button id="isSpam">Это спам</button><button id="isHam">Это обычное</button></div>
-<p class="muted" id="count"></p>
+<div class="mail"><svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 22 100 0" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><p id="msg" role="status"></p></div>
+<div id="labels"><button id="isHam">Это обычное<i></i></button><button id="isSpam">Это спам<i></i></button></div>
+<div class="learn"><div id="ticks" aria-hidden="true"></div><p class="muted" id="count"></p></div>
 <label class="hand" for="probe">Шаг 2. Проверьте на новом</label>
 <input type="text" id="probe" value="Получите приз по ссылке" autocomplete="off">
+<div class="scale off" id="scale" aria-hidden="true"><span>обычное</span><div><i id="needle"></i></div><span>спам</span></div>
 <p id="verdict" role="status"></p>
 <button id="forget">Начать заново</button>
 </div>
@@ -334,24 +351,27 @@ const clearExam=()=>{exam.querySelectorAll("input").forEach(x=>x.checked=false);
 retry.onclick=clearExam;
 
 const M=["Вы выиграли приз! Перейдите по ссылке","Мама, я буду дома к семи","Срочно получите бесплатный подарок","Завтра урок в десять, не забудь тетрадь","Только сегодня: деньги бесплатно по ссылке","Привет! Пойдём вечером гулять?","Ваш приз ждёт, отправьте деньги за доставку","Купи, пожалуйста, хлеб по дороге домой"];
-let seen,bank;
+let seen,bank,picks;
+// Стрелка шкалы: p в процентах, null означает «решить нельзя»
+const aim=p=>{scale.classList.toggle("off",p===null);needle.style.left=(p===null?50:Math.min(96,Math.max(4,p)))+"%"};
 const stems=t=>(t.toLowerCase().match(/[a-zа-яё]{3,}/g)||[]).map(w=>w.slice(0,4));
 function predict(){
-const [sp,ok]=bank;
+const [sp,ok]=bank;aim(null);
 if(!sp.n||!ok.n){verdict.textContent="Нужен хотя бы один пример спама и один обычный.";return}
 const words=probe.value.match(/[a-zа-яё]{3,}/gi)||[],V=new Set([...sp.w.keys(),...ok.w.keys()]).size;
 let d=0,bad=[],good=[];
 words.forEach(x=>{const k=x.toLowerCase().slice(0,4),a=sp.w.get(k)||0,b=ok.w.get(k)||0;if(!a&&!b)return;d+=Math.log((a+1)/(sp.total+V))-Math.log((b+1)/(ok.total+V));if(a>b)bad.push(x);if(b>a)good.push(x)});
 if(!bad.length&&!good.length){verdict.textContent="Компьютер не может решить: в примерах не было слов, которые помогли бы.";return}
-const p=Math.round(100/(1+Math.exp(-d)));
+const p=Math.round(100/(1+Math.exp(-d)));aim(p);
 verdict.textContent=(p>50?"Похоже на спам.":p<50?"Похоже на обычное сообщение.":"Компьютер сомневается.")+(bad.length?" Слова из спама: "+bad.join(", ")+".":"")+(good.length?" Слова из обычных: "+good.join(", ")+".":"")}
 function show(){
 const end=seen>=M.length;
 msg.textContent=end?"Примеры закончились. Теперь проверяйте!":"«"+M[seen]+"»";
-labels.hidden=end;
+[isSpam,isHam].forEach((b,i)=>{b.disabled=end;b.style.setProperty("--n",bank[i].n);b.querySelector("i").textContent=bank[i].n});
+ticks.innerHTML=M.map((_,i)=>`<i class="${["s","h"][picks[i]]||""}"></i>`).join("");
 count.textContent="Изучено примеров: "+seen+" из "+M.length;predict()}
-function learn(c){const x=bank[c];x.n++;stems(M[seen]).forEach(k=>{x.w.set(k,(x.w.get(k)||0)+1);x.total++});seen++;show()}
-function restart(){seen=0;bank=[0,1].map(()=>({n:0,total:0,w:new Map()}));show()}
+function learn(c){const x=bank[c];x.n++;picks.push(c);stems(M[seen]).forEach(k=>{x.w.set(k,(x.w.get(k)||0)+1);x.total++});seen++;show()}
+function restart(){seen=0;picks=[];bank=[0,1].map(()=>({n:0,total:0,w:new Map()}));show()}
 isSpam.onclick=()=>learn(0);isHam.onclick=()=>learn(1);forget.onclick=restart;probe.oninput=predict;restart();
 
 const links=[...document.querySelectorAll(".top a")];
