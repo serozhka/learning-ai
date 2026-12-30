@@ -3,138 +3,211 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0}</style>
 <title>Первый нейрон</title>
-<meta name="claude:search" content="Учебный сайт об искусственном интеллекте на русском для начинающих. Двенадцать коротких уроков для новичков с проверочными вопросами, итоговый тест, задания с кодом, опыт, где компьютер учится узнавать спам, и словарь терминов. Курс по основам ИИ и машинного обучения.">
+<meta name="claude:search" content="Учебный сайт об искусственном интеллекте на русском для начинающих, оформленный как школьная тетрадь. Двенадцать коротких уроков для новичков с проверочными вопросами, итоговый тест, задания с кодом, опыт, где компьютер учится узнавать спам, и словарь терминов. Курс по основам ИИ и машинного обучения.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=PT+Mono&family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap">
 <style>
-/* Layout: живой нейрон в шапке, ниже курс из уроков по порядку, затем словарь */
-:root{--bg:#e3f4f3;--card:#f7fcfc;--fg:#1f2147;--muted:#52597a;--line:#bcdcdc;--a:#5b3fd6;--b:#d1495b;--ok:#13795b;--bad:#b3261e;--on:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17162b;--card:#221f3d;--fg:#e6e9ee;--muted:#9aa5b4;--line:#3b3766;--a:#b3a1ff;--b:#ff8f9c;--ok:#5fd3a8;--bad:#ff8a80;--on:#11161d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#17162b;--card:#221f3d;--fg:#e6e9ee;--muted:#9aa5b4;--line:#3b3766;--a:#b3a1ff;--b:#ff8f9c;--ok:#5fd3a8;--bad:#ff8a80;--on:#11161d;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:16px/1.65 "Nunito",system-ui,sans-serif}
-.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25;text-wrap:balance;margin:0}
-h1{font-size:clamp(1.7rem,5vw,2.8rem)}h2{font-size:1.35rem;margin:56px 0 16px}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
-.hero>*{min-width:0}
-@media(max-width:700px){.hero{grid-template-columns:1fr}}
-p{max-width:65ch;margin:12px 0}.muted{color:var(--muted)}
-canvas{box-sizing:border-box;width:100%;max-width:100%;aspect-ratio:1;border:1px solid var(--line);border-radius:3px;background:var(--card);cursor:crosshair;display:block}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-button{font:500 .92rem "Nunito",system-ui,sans-serif;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:3px;padding:8px 12px;cursor:pointer}
-button.primary,button[aria-pressed="true"]{background:var(--a);border-color:var(--a);color:var(--on)}
-.cta{display:inline-block;background:var(--a);color:var(--on);border-radius:3px;padding:8px 12px;font-weight:500;font-size:.92rem;text-decoration:none}
-.cta:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--b);outline-offset:2px}
-textarea{box-sizing:border-box;width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:3px;padding:8px}
-.quiz #words button{display:inline-block;width:auto}
-pre{background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:10px;overflow-x:auto;font:.9rem/1.5 "JetBrains Mono",monospace}
-#probe{box-sizing:border-box;width:100%;margin-top:8px}
-#msg{font-size:1.1rem;min-height:3.4em}
-input[type=text]{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:3px;padding:6px 10px;width:12rem;max-width:100%}
-fieldset{border:1px solid var(--line);border-radius:3px;background:var(--card);margin:12px 0 0;min-width:0}legend{font-weight:600}fieldset label{display:block;padding:4px 0}
+/* Школьная тетрадь: обложка, маршрут уроков, разворот урока, промокашка, контрольная, словарик.
+   --c это размер клетки и одновременно высота строки */
+:root{color-scheme:light;--c:26px;--paper:#fcfdfe;--grid:#d5e3f1;--fg:#1a2344;--muted:#515b7c;--ink:#2140a8;--on:#fff;--red:#c9213a;--ok:#13704f;--cover:#2c7656;--cover2:#1f5a41;--blot:#f7cdd3;--blot2:#efb4bd;--shade:rgb(20 35 80/.18)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#151d33;--grid:#232f4e;--fg:#e8ecf7;--muted:#a7b1cd;--ink:#9db8ff;--on:#111830;--red:#ff8592;--ok:#6fd6ab;--cover:#1c5540;--cover2:#123c2c;--blot:#4a2833;--blot2:#643644;--shade:rgb(0 0 0/.45)}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#151d33;--grid:#232f4e;--fg:#e8ecf7;--muted:#a7b1cd;--ink:#9db8ff;--on:#111830;--red:#ff8592;--ok:#6fd6ab;--cover:#1c5540;--cover2:#123c2c;--blot:#4a2833;--blot2:#643644;--shade:rgb(0 0 0/.45)}
+*{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-.stat{font:.85rem "JetBrains Mono",monospace;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
-progress{width:100%;height:8px;accent-color:var(--a)}
-details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:1.08rem;display:flex;gap:14px;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary .n{font-family:"JetBrains Mono",monospace;color:var(--a);min-width:2ch}
-summary .done{margin-left:auto;color:var(--ok)}
-.body{padding:0 0 24px}
-.quiz{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:16px;margin-top:16px}
-.quiz button{display:block;width:100%;text-align:left;margin-top:8px}
-.quiz .right{border-color:var(--ok);color:var(--ok)}.quiz .wrong{border-color:var(--bad);color:var(--bad)}
-dl{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:10px 20px}dt{font-weight:600}dd{margin:0}
-@media(max-width:560px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
-.top{border-bottom:1px solid var(--line);background:var(--card)}
-.top nav{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.top strong{font:700 1.15rem "Source Serif 4",Georgia,serif;margin-right:auto}
-.top a{color:var(--muted);text-decoration:none;font-size:.95rem}.top a:hover{color:var(--fg);text-decoration:underline}
-h2{font-size:1.6rem;margin-top:64px;padding-top:24px;border-top:2px solid var(--fg)}
-h1{font-size:clamp(2rem,5vw,3rem)}
-/* украшения */
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(max-width:520px){html{scroll-padding-top:104px}}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:0 2px 12px rgb(0 0 0/.08)}
-#bar{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--b);transform:scaleX(0);transform-origin:left}
-.top a{border-bottom:2px solid transparent;padding-bottom:2px}.top a:hover{text-decoration:none;border-color:var(--line)}
-.top a[aria-current]{color:var(--fg);border-color:var(--b)}
-.hero>.quiz{margin:0;padding:24px;box-shadow:0 16px 40px rgb(20 40 70/.14);border-top:4px solid var(--a)}
-button,.cta,summary,.quiz{transition:background-color .2s,border-color .2s,box-shadow .2s,transform .2s,color .2s}
-button:hover,.cta:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgb(20 40 70/.16);border-color:var(--a)}
-details{background:var(--card);border:1px solid var(--line);border-radius:3px;margin-top:10px;padding-inline:16px}
-details:last-of-type{border-bottom:1px solid var(--line)}
-details[open]{border-left:4px solid var(--a);box-shadow:0 8px 24px rgb(20 40 70/.1)}
-summary:hover{color:var(--a)}
-details .quiz{background:var(--bg)}
-details[open]>.body{animation:rise .35s ease-out}
-@keyframes rise{from{transform:translateY(8px);opacity:.4}to{transform:none;opacity:1}}
-progress{appearance:none;border:0;border-radius:99px;overflow:hidden;background:var(--line)}
-progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--a);transition:width .4s}progress::-moz-progress-bar{background:var(--a)}
-#up{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--a);color:var(--on);border-color:var(--a)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-/* дружелюбный стиль */
-.top strong,h1,h2,h3{font-family:"Nunito",system-ui,sans-serif;font-weight:800}
-h2{border-top:0;padding-top:0}
-h2::after{content:"";display:block;width:56px;height:6px;border-radius:99px;background:var(--b);margin-top:8px}
-button,.cta{border-radius:99px;padding:9px 18px;font-weight:700}
-.quiz button{border-radius:14px}
-.quiz,.hero>.quiz,fieldset,details,pre,#probe,input[type=text]{border-radius:18px}
-details[open]{border-left-width:6px}
-summary .n{background:var(--a);color:var(--on);border-radius:50%;width:30px;height:30px;min-width:30px;display:grid;place-items:center;font-size:.9rem}
-summary{align-items:center}
-#bot{width:104px;height:104px;display:block;margin-bottom:12px;animation:float 3s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-6px)}}
-@media(prefers-reduced-motion:reduce){#bot{animation:none}}
-@media(max-width:520px){.top strong{display:none}.top nav{justify-content:space-between;gap:12px}html{scroll-padding-top:64px}}
-</style>
+body{margin:0;background:var(--paper);color:var(--fg);font:17px/var(--c) "PT Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.hand{font-family:Caveat,"Segoe Print",cursive;font-weight:700;color:var(--ink);margin:0;text-wrap:balance}
+h2{font-size:clamp(44px,6vw,60px);line-height:1}
+p{margin:0;max-width:65ch}
+.muted{color:var(--muted)}
+.band{--g:max(5vw,24px);padding-block:clamp(48px,6vw,80px);padding-left:max(var(--g),env(safe-area-inset-left,0px));padding-right:max(var(--g),env(safe-area-inset-right,0px));position:relative}
+.in{max-width:1160px;margin:0 auto}
+.in>h2+p{margin-top:12px}
+.sq{background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/var(--c) var(--c),linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/var(--c) var(--c),var(--paper)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 
+/* кнопки и поля */
+button,.cta{font:700 16px/22px "PT Sans",system-ui,sans-serif;min-height:44px;padding:9px 18px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:22px 6px 20px 7px/7px 20px 6px 22px;cursor:pointer;text-decoration:none;display:inline-block;transition:background-color .15s,color .15s}
+button:hover{background:color-mix(in srgb,var(--ink) 12%,var(--paper))}
+.primary,.cta{background:var(--ink);color:var(--on)}
+.primary:hover,.cta:hover{background:color-mix(in srgb,var(--ink) 84%,var(--fg))}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h3:focus{outline:0}
+input[type=text],textarea{font:inherit;color:var(--fg);background:var(--paper);border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:8px 6px;min-height:44px;width:100%}
+textarea{border:2px solid var(--ink);display:block;resize:vertical}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:5;background:var(--cover2);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.top nav{max-width:1160px;margin:0 auto;display:flex;gap:8px 28px;align-items:center;width:calc(100% - 2*max(5vw,20px))}
+.top strong{font:700 28px/52px Caveat,"Segoe Print",cursive;margin-right:auto}
+.top a{color:#fff;text-decoration:none;line-height:44px;border-bottom:3px solid transparent}
+.top a:hover,.top a[aria-current]{border-color:#fff}
+.top :focus-visible,.cover>.cta:focus-visible,footer :focus-visible{outline-color:#fff}
+#bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#ffb3bc;transform:scaleX(0);transform-origin:left}
+
+/* обложка */
+.cover{background:linear-gradient(90deg,var(--cover2) 0 14px,rgb(0 0 0/.22) 14px 17px,transparent 17px),var(--cover)}
+.cover .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.label{position:relative;background:var(--paper);padding:clamp(24px,3.4vw,44px);border-radius:4px;outline:2px solid var(--cover);outline-offset:-12px;box-shadow:0 3px 0 var(--cover2)}
+.tet{font:700 clamp(30px,4vw,46px)/1.1 "PT Serif",Georgia,serif;color:var(--cover);margin-bottom:clamp(56px,7vw,96px)}
+:root[data-theme=dark] .tet{color:var(--ok)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tet{color:var(--ok)}}
+h1{font-size:clamp(44px,5.4vw,70px);line-height:1.02;--l:1.02em;background:linear-gradient(transparent calc(100% - 2px),var(--grid) 0) 0 0/100% var(--l)}
+.label p+p{margin-top:12px}.label h1+p{margin-top:20px}.label .cta{margin-top:22px}
+#bot{position:absolute;width:clamp(130px,19vw,250px);right:clamp(-26px,-1.6vw,-8px);top:clamp(-56px,-3vw,-28px);transform:rotate(7deg)}
+
+/* листок с опытом */
+.leaf{position:relative;padding:36px clamp(20px,2.4vw,32px) 28px;box-shadow:0 14px 26px rgb(0 0 0/.28)}
+.leaf::before{content:"";position:absolute;top:-15px;left:50%;width:120px;height:32px;margin-left:-60px;background:#f3e3a2;opacity:.88;rotate:-2deg}
+.leaf .hand{font-size:32px;line-height:36px;display:block}
+.leaf #msg{font-size:20px;line-height:28px;min-height:56px;margin-top:10px}
+.leaf #count{margin:12px 0 24px}
+#labels button{flex:1 1 150px}
+#verdict{min-height:78px;margin-top:12px}
+
+/* маршрут */
+#prog{appearance:none;display:block;width:100%;height:14px;margin-top:16px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--paper)}
+#prog::-webkit-progress-bar{background:var(--paper)}#prog::-webkit-progress-value{background:var(--ink)}#prog::-moz-progress-bar{background:var(--ink)}
+#route{position:relative;display:grid;gap:26px 0;margin-block:40px 52px}
+#route svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#route path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:9 8;stroke-linecap:round}
+#route button{position:relative;border:0;background:none;padding:0 3px;min-height:0;display:flex;flex-direction:column;align-items:center;font-size:15px;line-height:19px;color:var(--fg);border-radius:4px}
+#route i{position:relative;font:700 38px/60px Caveat,cursive;width:64px;height:64px;border:2.5px solid var(--ink);color:var(--ink);background:var(--paper);border-radius:52% 48% 50% 50%/48% 53% 47% 52%;text-align:center}
+#route button:hover i{background:color-mix(in srgb,var(--ink) 14%,var(--paper))}
+#route [aria-current] i{background:var(--ink);color:var(--on)}
+#route button>span{background:var(--paper);margin-top:8px;padding:1px 5px;max-width:100%}
+#route .ok i::after{content:"5";position:absolute;right:-20px;top:-20px;font-size:46px;line-height:46px;color:var(--red);rotate:8deg}
+
+/* разворот урока */
+#lessons{scroll-margin-top:72px}#lessons+.row{margin-top:32px}
+.lesson{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);box-shadow:0 0 0 1px var(--grid),0 12px 30px var(--shade)}
+.page{padding:var(--c) clamp(20px,3vw,44px) calc(var(--c)*2)}
+.theory{background:linear-gradient(90deg,transparent 88%,var(--shade)),linear-gradient(transparent calc(100% - 1px),var(--grid) 0) 0 -4px/100% var(--c),var(--paper);background-origin:border-box,content-box;background-clip:border-box}
+.theory h3{font-size:44px;line-height:calc(var(--c)*2);margin-bottom:var(--c)}
+.theory p{margin-bottom:var(--c)}
+.theory svg{display:block;height:calc(var(--c)*8);width:auto;max-width:100%;margin:var(--c) auto 0;color:var(--ink)}
+.doodle{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.doodle .r{stroke:var(--red)}
+.work{display:flex;flex-direction:column;border-left:1px solid var(--grid)}
+.quiz>b{display:block;font-size:19px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opts button{text-align:left;color:var(--fg);font-weight:400;font-size:17px;border-color:color-mix(in srgb,var(--ink) 55%,var(--paper));padding-left:46px;position:relative}
+.opts button::before{content:"";position:absolute;left:14px;top:12px;width:18px;height:18px;border:2px solid var(--ink);font:700 34px/14px Caveat,cursive}
+.opts .right{border-color:var(--ok);color:var(--ok);font-weight:700}.opts .right::before{content:"✓";border-color:var(--ok)}
+.opts .wrong{border-color:var(--red);color:var(--red)}.opts .wrong::before{content:"✕";border-color:var(--red);font-size:26px;text-align:center}
+.quiz [role=status]{margin-top:14px;min-height:52px}
+.demo{margin-bottom:32px;padding-bottom:28px;border-bottom:2px dashed var(--ink)}
+.demo>*+*{margin-top:12px}
+.demo>b{font-size:19px}
+#words{min-height:44px}
+.turn{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:auto;padding-top:24px}
+.turn button:last-child{margin-left:auto}
+
+/* промокашка с заданиями */
+.blot{background:var(--blot)}
+.blot h2{color:var(--fg)}.blot .muted{color:var(--fg)}
+#tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;margin-top:36px}
+.task{padding:26px clamp(18px,2.4vw,30px);display:flex;flex-direction:column;box-shadow:0 5px 0 var(--blot2)}
+.task b{font-size:18px}
+pre{font:16px/var(--c) "PT Mono",monospace;margin:14px 0 auto;padding:4px 0 4px 16px;border-left:2px solid var(--red);overflow-x:auto;color:var(--ink)}
+.task .row{flex-wrap:nowrap}.task .row button{flex:none}
+.task p{min-height:26px;margin-top:12px}
+@media(max-width:420px){.task .row{flex-wrap:wrap}}
+
+/* контрольная */
+#exam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 64px;margin-top:40px}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;font-size:18px;padding:0 0 6px}
+fieldset label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+input[type=radio]{accent-color:var(--ink);width:20px;height:20px;margin:0;flex:none}
+fieldset.miss legend{text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:5px}
+.result{display:flex;align-items:center;gap:20px;min-height:96px;margin-top:16px}
+#grade{font-size:110px;line-height:96px;color:var(--red);rotate:-5deg}
+#score{font-size:20px}
+#exam~.row{margin-top:36px}
+
+/* словарик */
+.gloss{background:linear-gradient(var(--grid),var(--grid)) 0 0/100% 1px no-repeat,var(--paper)}
+dl{display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);margin:32px 0 0;border-top:1px solid var(--grid)}
+dt,dd{margin:0;padding:12px 0;border-bottom:1px solid var(--grid)}
+dt{font:700 29px/30px Caveat,cursive;color:var(--ink);padding-right:20px}
+dd{border-left:2px solid var(--red);padding-left:24px}
+
+footer{background:var(--cover2);color:#fff;padding:32px max(5vw,24px) calc(32px + env(safe-area-inset-bottom,0px))}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer .hand{color:#fff;font-size:34px;line-height:40px;margin-right:auto}
+#up{background:none;color:#fff;border-color:#fff}#up:hover{background:rgb(255 255 255/.15)}
+
+@media(max-width:820px){
+.cover .in{grid-template-columns:1fr;gap:44px;max-width:620px}
+.lesson{grid-template-columns:1fr}
+.theory{background:linear-gradient(transparent calc(100% - 1px),var(--grid) 0) 0 -4px/100% var(--c),var(--paper);background-origin:content-box;background-clip:border-box;padding-bottom:var(--c)}
+.theory svg{height:calc(var(--c)*5);margin-top:0}
+.work{border:0;border-top:2px dashed var(--grid);padding-top:28px}}
+@media(max-width:560px){
+#route{margin-inline:-14px}#route button{font-size:13px;line-height:17px;padding:0 2px}#route button>span{padding-inline:2px}
+.top strong{display:none}.top nav{justify-content:space-between;gap:12px;min-height:52px}
+dl{display:block}dt{border:0;padding:16px 0 2px}dd{padding:0 0 16px 14px;border-left:0;padding-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <header class="top"><nav aria-label="Разделы"><strong>Первый нейрон</strong><a href="#course">Курс</a><a href="#practice">Практика</a><a href="#test">Тест</a><a href="#glossary">Словарь</a></nav><div id="bar" aria-hidden="true"></div></header>
-<button id="up" hidden>Наверх</button>
-<main class="wrap">
-<section class="hero">
-<div>
-<svg id="bot" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22V10" stroke="var(--a)" stroke-width="5"/><circle cx="50" cy="10" r="7" fill="var(--b)"/><rect x="14" y="22" width="72" height="62" rx="24" fill="var(--a)"/><rect x="24" y="34" width="52" height="34" rx="16" fill="var(--card)"/><circle cx="39" cy="49" r="5" fill="var(--fg)"/><circle cx="61" cy="49" r="5" fill="var(--fg)"/><path d="M40 58q10 8 20 0" stroke="var(--fg)" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<main>
+<section class="band cover"><div class="in">
+<div class="label">
+<svg id="bot" viewBox="0 0 220 220" aria-hidden="true">
+<g fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round"><path d="M108 62V28"/><circle cx="108" cy="24" r="12"/><rect x="34" y="60" width="150" height="112" rx="40"/><rect x="18" y="98" width="20" height="40" rx="9"/><rect x="180" y="98" width="20" height="40" rx="9"/><path d="M76 170h66l10 32H66z"/></g>
+<path d="M108 62V28" stroke="#1a2344" stroke-width="7"/><circle cx="108" cy="24" r="12" fill="#e0384f"/><path d="M100 21a9 9 0 0 1 7-6" stroke="#ffc2ca" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M76 168h66l10 34H66z" fill="#1c3489"/><path d="M76 168h66l4 12H73z" fill="#13246a"/>
+<rect x="18" y="98" width="20" height="40" rx="9" fill="#e0384f"/><rect x="180" y="98" width="20" height="40" rx="9" fill="#b3213a"/>
+<rect x="34" y="60" width="150" height="112" rx="40" fill="#3f66e0"/><path d="M144 60a40 40 0 0 1 40 40v32a40 40 0 0 1-40 40H74a40 40 0 0 1-32-16c70 10 116-20 102-96z" fill="#2a4bbd"/><path d="M48 96a28 28 0 0 1 24-24" stroke="#a9c0ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+<rect x="54" y="84" width="110" height="66" rx="28" fill="#f4f8ff"/><circle cx="86" cy="110" r="10" fill="#1a2344"/><circle cx="132" cy="110" r="10" fill="#1a2344"/><circle cx="89" cy="106" r="3.5" fill="#fff"/><circle cx="135" cy="106" r="3.5" fill="#fff"/><path d="M92 128q17 14 34 0" stroke="#1a2344" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>
+<p class="tet">Тетрадь</p>
 <h1>Привет! Давайте разберёмся с ИИ</h1>
 <p>Двенадцать коротких уроков простыми словами. Формулы и опыт программирования не нужны, только любопытство.</p>
 <p class="muted">Для разминки научите компьютер узнавать спам. Это займёт пару минут.</p>
 <a class="cta" href="#course">Начать учиться</a>
 </div>
-<div>
-<div class="quiz">
-<b>Шаг 1. Покажите примеры</b>
+<div class="leaf sq">
+<b class="hand">Шаг 1. Покажите примеры</b>
 <p id="msg" role="status"></p>
 <div class="row" id="labels"><button id="isSpam">Это спам</button><button id="isHam">Это обычное</button></div>
 <p class="muted" id="count"></p>
-<b><label for="probe">Шаг 2. Проверьте на новом</label></b>
+<label class="hand" for="probe">Шаг 2. Проверьте на новом</label>
 <input type="text" id="probe" value="Получите приз по ссылке" autocomplete="off">
 <p id="verdict" role="status"></p>
 <button id="forget">Начать заново</button>
 </div>
-</div>
-</section>
+</div></section>
 
-<h2 id="course">Ваши уроки</h2>
+<section class="band sq" id="course"><div class="in">
+<h2>Ваши уроки</h2>
 <p class="muted" id="ptext"></p>
 <progress id="prog" max="12" value="0" aria-label="Пройдено уроков"></progress>
+<div id="route"></div>
 <div id="lessons"></div>
 <div class="row"><button id="wipe">Сбросить прогресс</button></div>
+</div></section>
 
-<h2 id="practice">Попробуйте код</h2>
+<section class="band blot" id="practice"><div class="in">
+<h2>Попробуйте код</h2>
 <p class="muted">Это язык Python. Запускать ничего не нужно: прочитайте код и впишите, что он напечатает.</p>
 <div id="tasks"></div>
+</div></section>
 
-<h2 id="test">Проверьте себя</h2>
+<section class="band sq" id="test"><div class="in">
+<h2>Проверьте себя</h2>
 <p class="muted">Восемь вопросов по всему курсу. Ответьте на все и нажмите «Проверить».</p>
 <div id="exam"></div>
 <div class="row"><button id="check" class="primary">Проверить</button><button id="retry">Пройти заново</button></div>
-<p id="score" role="status"></p>
+<div class="result"><span id="grade" class="hand" aria-hidden="true" hidden></span><p id="score" role="status"></p></div>
+</div></section>
 
-<h2 id="glossary">Словарик</h2>
+<section class="band gloss" id="glossary"><div class="in">
+<h2>Словарик</h2>
 <dl>
 <dt>Модель</dt><dd>Программа с настраиваемыми числами, которая по входу выдаёт ответ.</dd>
 <dt>Обучение</dt><dd>Подбор этих чисел по примерам, чтобы ошибок стало меньше.</dd>
@@ -148,7 +221,9 @@ summary{align-items:center}
 <dt>Трансформер</dt><dd>Архитектура нейросети, на которой построены современные языковые модели.</dd>
 <dt>Галлюцинация</dt><dd>Уверенно звучащий, но неверный ответ.</dd>
 </dl>
+</div></section>
 </main>
+<footer><div class="in"><span class="hand">Первый нейрон</span><button id="up">Наверх</button></div></footer>
 
 <script>
 const L=[
@@ -164,25 +239,61 @@ const L=[
 ["Обучение с подкреплением","<p>Здесь модель учится на пробах и ошибках. Она действует, получает награду или штраф и постепенно выбирает действия, которые приносят больше наград.</p><p>Так можно научить программу играть или робота ходить. Награду нужно придумать аккуратно: модель добивается именно того, за что её награждают.</p>","Откуда модель узнаёт, что действует удачно?",["Из награды","Из словаря","Из цвета экрана"],0,"Награда показывает, какие действия стоит повторять."],
 ["Рекомендательные системы","<p>Они подсказывают фильмы, музыку и товары. Система смотрит, что вы выбирали раньше и что нравилось людям с похожими вкусами.</p><p>Из-за этого можно видеть всё больше одного и того же. Помогает самому искать новые темы и источники.</p>","На чём обычно строится рекомендация?",["Только на случайности","На прошлых выборах ваших и похожих пользователей","На прогнозе погоды"],1,"Система ищет закономерности в поведении."],
 ["Краткая история ИИ","<p>1950: Алан Тьюринг предложил проверку, может ли машина в разговоре сойти за человека.</p><p>1956: на семинаре в Дартмуте закрепилось название «искусственный интеллект».</p><p>2012: нейросети резко улучшили распознавание картинок. 2017: появилась архитектура «трансформер». 2022: вышел ChatGPT, и языковые модели стали известны широкой публике.</p>","Что появилось раньше?",["ChatGPT","Трансформер","Название «искусственный интеллект»"],2,"Название закрепилось в 1956 году."]];
+// Рисунки ручкой к урокам, по порядку
+const D=[
+'<path d="M46 60c-1-9-14-14-14-30a28 28 0 0 1 56 0c0 16-13 21-14 30zM48 67h25M51 74h19M56 81h9M52 58l-5-22 7 6 6-7 6 7 7-6-5 22"/><path class="r" d="M18 30H8M112 30h-10M27 8l-6-6M93 8l6-6"/>',
+'<path d="M16 6v72h94M12 11l4-6 4 6M105 74l6 4-6 4M32 66l1 1M42 52l1 1M50 60l1 1M60 42l1 1M71 46l1 1M80 28l1 1M92 30l1 1M30 54l1 1" /><path class="r" d="M22 72 104 14"/>',
+'<circle cx="18" cy="16" r="9"/><circle cx="18" cy="45" r="9"/><circle cx="18" cy="74" r="9"/><circle cx="62" cy="29" r="9"/><circle cx="62" cy="61" r="9"/><path d="m27 18 26 9M26 22l28 33M27 42l26-10M27 48l26 10M24 67l31-31M27 72l26-8M71 32l22 9M71 58l22-9"/><circle class="r" cx="102" cy="45" r="10"/>',
+'<path d="M12 8h94q6 0 6 6v44q0 6-6 6H50L30 82l2-18H12q-6 0-6-6V14q0-6 6-6zM20 24h26M54 24h20M82 24h16M20 42h18M46 42h14"/><path class="r" d="M68 48h28M68 34v14"/>',
+'<path d="M14 6h62v76H14zM24 22h40M24 36h40M24 50h26M24 64h16"/><path class="r" d="m58 72 4-14 38-38 10 10-38 38zM92 28l10 10M58 72l6-2"/>',
+'<path d="M28 40h64v42H28zM40 40V26a20 20 0 0 1 40 0v14"/><path class="r" d="M60 56a5 5 0 1 0 .1 0M60 66v8"/>',
+'<path d="M6 46q54-58 108 0-54 54-108 0zM24 24l-7-9M44 13l-3-10M76 13l3-10M96 24l7-9"/><circle cx="60" cy="44" r="19"/><path class="r" d="M52 36h16v16H52zM60 36v16M52 44h16"/>',
+'<path d="M10 8h100v74H10zM16 72l26-32 18 20 12-12 32 26"/><circle class="r" cx="84" cy="28" r="8"/><path d="M20 18l1 1M32 24l1 1M46 16l1 1M24 36l1 1M58 26l1 1M56 40l1 1M68 16l1 1M100 46l1 1M100 18l1 1"/>',
+'<path d="M60 8v70M40 82h40M20 20l80-4M20 20 6 52h28zM100 16 86 48h28zM6 52q14 14 28 0M86 48q14 14 28 0"/><path class="r" d="M20 47c-9-7-4-12 0-7 4-5 9 0 0 7"/><circle cx="60" cy="8" r="3"/>',
+'<path d="M38 8h44v22q0 24-22 26Q38 54 38 30zM38 14H22q0 22 18 24M82 14h16q0 22-18 24M60 56v14M44 82q0-12 16-12t16 12z"/><path class="r" d="m60 16 4 8 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1z"/>',
+'<path d="M8 14h70v54H8zM8 26h70M8 56h70M20 14v12M34 14v12M48 14v12M62 14v12M20 56v12M34 56v12M48 56v12M62 56v12M37 34v14l12-7z"/><path class="r" d="M98 62C70 42 88 26 98 40c10-14 28 2 0 22z"/>',
+'<circle cx="60" cy="46" r="36"/><path d="M60 14v5M60 73v5M28 46h5M87 46h5"/><path class="r" d="M60 24v22l16 10"/><path d="M8 30A54 54 0 0 1 30 4M8 30l-2-10M8 30l10-3"/>'];
 let done={};try{done=JSON.parse(localStorage.getItem("done"))||{}}catch(e){}
 if(typeof done!=="object")done={};
-const box=document.getElementById("lessons");
-function progress(){const n=L.filter((_,i)=>done[i]).length;prog.value=n;ptext.textContent=n===L.length?"Все "+n+" уроков пройдены. Вы молодец!":"Пройдено "+n+" из "+L.length+". Урок засчитывается после верного ответа."}
+const $=id=>document.getElementById(id),box=$("lessons"),route=$("route"),stops=[];
+function progress(){const n=L.filter((_,i)=>done[i]).length;prog.value=n;ptext.textContent=n===L.length?"Все "+n+" уроков пройдены. Вы молодец!":"Пройдено "+n+" из "+L.length+". Урок засчитывается после верного ответа.";
+stops.forEach((s,i)=>{s.classList.toggle("ok",!!done[i]);s.setAttribute("aria-label","Урок "+(i+1)+". "+L[i][0]+(done[i]?", пройден":""))})}
+function open(i,go){
+[...box.children].forEach((x,j)=>x.hidden=j!==i);
+stops.forEach((s,j)=>j===i?s.setAttribute("aria-current","step"):s.removeAttribute("aria-current"));
+if(go){box.scrollIntoView();box.children[i].querySelector("h3").focus({preventScroll:true})}}
 L.forEach((l,i)=>{
-const d=document.createElement("details");if(!i)d.open=true;
-d.innerHTML=`<summary><span class="n">${i+1}</span><span>${l[0]}</span><span class="done">${done[i]?"✓":""}</span></summary><div class="body">${l[1]}<div class="quiz"><b>${l[2]}</b><div></div><p role="status"></p></div></div>`;
-const opts=d.querySelector(".quiz div"),out=d.querySelector("[role=status]");
+const s=document.createElement("button");s.innerHTML=`<i>${i+1}</i><span>${l[0]}</span>`;s.onclick=()=>open(i,true);route.appendChild(s);stops.push(s);
+const d=document.createElement("article");d.className="lesson";
+d.innerHTML=`<div class="page theory"><h3 tabindex="-1">${i+1}. ${l[0]}</h3>${l[1]}<svg class="doodle" viewBox="0 0 120 88" aria-hidden="true">${D[i]}</svg></div><div class="page work"><div class="quiz"><b>${l[2]}</b><div class="opts"></div><p role="status"></p></div><div class="turn"></div></div>`;
+const opts=d.querySelector(".opts"),out=d.querySelector("[role=status]"),turn=d.querySelector(".turn");
+if(i){const b=document.createElement("button");b.textContent="Назад";b.onclick=()=>open(i-1,true);turn.appendChild(b)}
+if(i<L.length-1){const b=document.createElement("button");b.textContent="Следующий урок";b.className="primary";b.onclick=()=>open(i+1,true);turn.appendChild(b)}
 l[3].forEach((t,j)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{
 opts.querySelectorAll("button").forEach(x=>x.className="");
 const ok=j===l[4];b.className=ok?"right":"wrong";
 out.textContent=ok?"Точно! "+l[5]:"Почти! Загляните в урок ещё раз и попробуйте снова.";
-if(ok){done[i]=1;d.querySelector(".done").textContent="✓";try{localStorage.setItem("done",JSON.stringify(done))}catch(e){}progress()}};opts.appendChild(b)});
+if(ok){done[i]=1;try{localStorage.setItem("done",JSON.stringify(done))}catch(e){}progress()}};opts.appendChild(b)});
 box.appendChild(d)});
 progress();
+open(Math.max(0,L.findIndex((_,i)=>!done[i])));
 
-const demo=document.createElement("div");demo.className="quiz";
+// Маршрут змейкой: чётные ряды идут справа налево, пунктир соединяет кружки
+const line=document.createElementNS("http://www.w3.org/2000/svg","svg"),path=document.createElementNS("http://www.w3.org/2000/svg","path");
+line.setAttribute("aria-hidden","true");line.appendChild(path);route.prepend(line);
+function draw(){
+const w=route.clientWidth,n=w<330?2:w<560?3:w<900?4:6;
+route.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+stops.forEach((s,i)=>{const r=Math.floor(i/n),c=i%n;s.style.gridRow=r+1;s.style.gridColumn=(r%2?n-c:c+1)});
+const p=stops.map(s=>[s.offsetLeft+s.offsetWidth/2,s.offsetTop+32]);
+path.setAttribute("d",p.map(([x,y],i)=>{if(!i)return`M${x} ${y}`;const [a,b]=p[i-1];
+if(Math.floor(i/n)!==Math.floor((i-1)/n)){const k=x>w/2?1:-1,o=k*Math.min(90,w/n*.6);return`C${a+o} ${b} ${x+o} ${y} ${x} ${y}`}
+const m=(x-a)/3,h=i%2?-22:22;return`C${a+m} ${b+h} ${x-m} ${y+h} ${x} ${y}`}).join(""))}
+const ro=new ResizeObserver(draw);ro.observe(route);draw();
+
+const demo=document.createElement("div");demo.className="demo";
 demo.innerHTML=`<b>Опыт: угадай следующее слово</b><p>Эта крошечная «модель» считает, какие слова идут друг за другом в тексте ниже. Измените текст и посмотрите, как изменятся подсказки. Она помнит только одно предыдущее слово, а большие модели учитывают гораздо больше текста.</p><textarea id="corpus" rows="4" aria-label="Текст для обучения">кот любит молоко. кот любит спать. кот ловит мышь. собака любит гулять. собака любит кость.</textarea><p id="phrase" role="status"></p><div id="words" class="row"></div><div class="row"><button id="again">Начать фразу заново</button></div>`;
-box.children[3].querySelector(".body .quiz").before(demo);
+box.children[3].querySelector(".quiz").before(demo);
 let said=[];
 function suggest(){
 const t=corpus.value.toLowerCase().match(/[a-zа-яё0-9-]+|[.!?]/gi)||[],last=said[said.length-1]||".",n=new Map();
@@ -192,14 +303,14 @@ phrase.textContent=said.length?"Фраза: "+said.join(" "):"Выберите �
 words.textContent=total?"":"Модель не знает, чем продолжить.";
 [...n].sort((a,b)=>b[1]-a[1]).slice(0,5).forEach(([w,c])=>{const b=document.createElement("button");b.textContent=w+" · "+Math.round(100*c/total)+"%";b.onclick=()=>{said.push(w);suggest()};words.appendChild(b)})}
 again.onclick=()=>{said=[];suggest()};corpus.oninput=again.onclick;suggest();
-wipe.onclick=()=>{done={};try{localStorage.removeItem("done")}catch(e){}box.querySelectorAll(".done").forEach(x=>x.textContent="");box.querySelectorAll(".quiz button").forEach(x=>x.classList.remove("right","wrong"));box.querySelectorAll(".quiz>p[role=status]:not(#phrase)").forEach(x=>x.textContent="");progress();clearExam();tasks.querySelectorAll("input").forEach(x=>x.value="");tasks.querySelectorAll("p").forEach(x=>x.textContent="")};
+wipe.onclick=()=>{done={};try{localStorage.removeItem("done")}catch(e){}box.querySelectorAll(".quiz button").forEach(x=>x.classList.remove("right","wrong"));box.querySelectorAll(".quiz>p[role=status]").forEach(x=>x.textContent="");progress();clearExam();tasks.querySelectorAll("input").forEach(x=>x.value="");tasks.querySelectorAll("p").forEach(x=>x.textContent="")};
 
 const T=[
 ["Переменная хранит значение.","weight = 2\nx = 5\nprint(weight * x)","10","Умножьте значение weight на значение x."],
 ["Нейрон складывает входы, умноженные на веса.","x1 = 3\nx2 = 4\nprint(x1 * 2 + x2 * 1)","10","Сначала два умножения, потом сложение."],
 ["Условие превращает число в ответ.","s = 7\nif s > 5:\n    print(\"кот\")\nelse:\n    print(\"собака\")","кот","Проверьте, больше ли 7, чем 5."],
 ["Цикл повторяет действие: так идёт обучение.","w = 0\nfor step in range(3):\n    w = w + 2\nprint(w)","6","range(3) повторяет действие три раза."]];
-T.forEach(([title,code,ans,hint],i)=>{const d=document.createElement("div");d.className="quiz";
+T.forEach(([title,code,ans,hint],i)=>{const d=document.createElement("div");d.className="task sq";
 d.innerHTML=`<b>${i+1}. ${title}</b><pre></pre><div class="row"><input type="text" aria-label="Ваш ответ" autocomplete="off"><button>Проверить ответ</button></div><p role="status"></p>`;
 d.querySelector("pre").textContent=code;const inp=d.querySelector("input"),out=d.querySelector("p");
 d.querySelector("button").onclick=()=>{out.textContent=inp.value.trim().toLowerCase()===ans?"Получилось!":"Пока нет. Подсказка: "+hint};tasks.appendChild(d)});
@@ -214,10 +325,12 @@ const E=[
 ["Кто отвечает за важное решение о человеке?",["Только программа","Люди, которые её применяют"],1]];
 E.forEach(([q,opts],i)=>{const set=document.createElement("fieldset");set.innerHTML=`<legend>${i+1}. ${q}</legend>`+opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("");exam.appendChild(set)});
 const picked=i=>exam.querySelector(`input[name=q${i}]:checked`);
-check.onclick=()=>{const left=E.filter((_,i)=>!picked(i)).length;if(left){score.textContent="Ответьте ещё на вопросы: "+left+".";return}
+check.onclick=()=>{const left=E.filter((_,i)=>!picked(i)).length;if(left){grade.hidden=true;score.textContent="Ответьте ещё на вопросы: "+left+".";return}
 const wrong=E.map((e,i)=>+picked(i).value===e[2]?null:i+1).filter(Boolean);
+E.forEach((_,i)=>exam.children[i].classList.toggle("miss",wrong.includes(i+1)));
+const n=E.length-wrong.length;grade.textContent=n===E.length?5:n>5?4:n>3?3:2;grade.hidden=false;
 score.textContent="Верно "+(E.length-wrong.length)+" из "+E.length+". "+(wrong.length?"Повторите вопросы: "+wrong.join(", ")+".":"Отличный результат!")};
-const clearExam=()=>{exam.querySelectorAll("input").forEach(x=>x.checked=false);score.textContent=""};
+const clearExam=()=>{exam.querySelectorAll("input").forEach(x=>x.checked=false);exam.querySelectorAll(".miss").forEach(x=>x.classList.remove("miss"));grade.hidden=true;score.textContent=""};
 retry.onclick=clearExam;
 
 const M=["Вы выиграли приз! Перейдите по ссылке","Мама, я буду дома к семи","Срочно получите бесплатный подарок","Завтра урок в десять, не забудь тетрадь","Только сегодня: деньги бесплатно по ссылке","Привет! Пойдём вечером гулять?","Ваш приз ждёт, отправьте деньги за доставку","Купи, пожалуйста, хлеб по дороге домой"];
@@ -245,7 +358,6 @@ const links=[...document.querySelectorAll(".top a")];
 function onScroll(){
 const max=document.documentElement.scrollHeight-innerHeight;
 bar.style.transform="scaleX("+(max>0?Math.min(1,scrollY/max):0)+")";
-up.hidden=scrollY<600;
 let now=null;links.forEach(a=>{if(document.querySelector(a.hash).getBoundingClientRect().top<120)now=a});
 links.forEach(a=>a===now?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))}
 addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
