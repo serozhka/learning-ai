@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Первый нейрон</title>
+<meta name="claude:search" content="Учебный сайт об искусственном интеллекте на русском для начинающих. Шесть коротких уроков с проверочными вопросами, интерактивный нейрон, который учится разделять точки, и словарь терминов. Курс по основам ИИ и машинного обучения.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: живой нейрон в шапке, ниже курс из уроков по порядку, затем словарь */
+:root{--bg:#f3f5fa;--card:#fff;--fg:#141a2e;--muted:#566080;--line:#d5daea;--a:#2f4be0;--b:#d96c00;--ok:#13795b;--bad:#b3261e;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1322;--card:#181d31;--fg:#e9ecf8;--muted:#9da6c6;--line:#2c3452;--a:#8b9dff;--b:#ffa24a;--ok:#5fd3a8;--bad:#ff8a80;--on:#0f1322;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1322;--card:#181d31;--fg:#e9ecf8;--muted:#9da6c6;--line:#2c3452;--a:#8b9dff;--b:#ffa24a;--ok:#5fd3a8;--bad:#ff8a80;--on:#0f1322;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 "Golos Text",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+h1,h2,h3{font-family:"Unbounded",system-ui,sans-serif;line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,5vw,2.8rem)}h2{font-size:1.35rem;margin:56px 0 16px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.hero>*{min-width:0}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+p{max-width:65ch;margin:12px 0}.muted{color:var(--muted)}
+canvas{box-sizing:border-box;width:100%;max-width:100%;aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:crosshair;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:500 .92rem "Golos Text",system-ui,sans-serif;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+button.primary,button[aria-pressed="true"]{background:var(--a);border-color:var(--a);color:var(--on)}
+.cta{display:inline-block;background:var(--a);color:var(--on);border-radius:6px;padding:8px 12px;font-weight:500;font-size:.92rem;text-decoration:none}
+.cta:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.stat{font:.85rem "JetBrains Mono",monospace;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+progress{width:100%;height:8px;accent-color:var(--a)}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:1.08rem;display:flex;gap:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .n{font-family:"JetBrains Mono",monospace;color:var(--a);min-width:2ch}
+summary .done{margin-left:auto;color:var(--ok)}
+.body{padding:0 0 24px}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin-top:16px}
+.quiz button{display:block;width:100%;text-align:left;margin-top:8px}
+.quiz .right{border-color:var(--ok);color:var(--ok)}.quiz .wrong{border-color:var(--bad);color:var(--bad)}
+dl{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:10px 20px}dt{font-weight:600}dd{margin:0}
+@media(max-width:560px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
+</style>
+
+</head>
+<body>
+<main class="wrap">
+<section class="hero">
+<div>
+<h1>Изучайте ИИ с первого нейрона</h1>
+<p>Шесть коротких уроков на простом языке, без формул и без опыта программирования. Начните с опыта: перед вами настоящий нейрон.</p>
+<p class="muted">Нажмите «Обучать» и смотрите, как граница отделяет синие точки от оранжевых. Потом добавьте свои точки щелчком по полю.</p>
+<a class="cta" href="#course">Перейти к урокам</a>
+</div>
+<div>
+<canvas id="cv" width="480" height="480" aria-label="Поле с точками двух цветов и границей, которую учит нейрон"></canvas>
+<div class="row">
+<button id="train" class="primary">Обучать</button>
+<button id="c0" aria-pressed="true">Ставить синие</button>
+<button id="c1" aria-pressed="false">Ставить оранжевые</button>
+<button id="reset">Начать заново</button>
+</div>
+<div class="stat" id="stat"></div>
+</div>
+</section>
+
+<h2 id="course">Курс</h2>
+<p class="muted" id="ptext"></p>
+<progress id="prog" max="6" value="0" aria-label="Пройдено уроков"></progress>
+<div id="lessons"></div>
+
+<h2>Словарь</h2>
+<dl>
+<dt>Модель</dt><dd>Программа с настраиваемыми числами, которая по входу выдаёт ответ.</dd>
+<dt>Обучение</dt><dd>Подбор этих чисел по примерам, чтобы ошибок стало меньше.</dd>
+<dt>Веса</dt><dd>Сами настраиваемые числа. Показывают, насколько важен каждый вход.</dd>
+<dt>Датасет</dt><dd>Набор примеров для обучения или проверки.</dd>
+<dt>Токен</dt><dd>Кусочек текста (слово или его часть), с которым работает языковая модель.</dd>
+<dt>Промпт</dt><dd>Ваш запрос к модели.</dd>
+<dt>Галлюцинация</dt><dd>Уверенно звучащий, но неверный ответ.</dd>
+</dl>
+</main>
+
+<script>
+const L=[
+["Что такое ИИ","<p>Искусственный интеллект это программы, которые решают задачи, обычно требующие человеческого мышления: узнают лица, переводят тексты, играют в игры.</p><p>Обычная программа следует правилам, написанным человеком. <b>Машинное обучение</b> устроено иначе: программа получает примеры и сама находит закономерность.</p>","Чем машинное обучение отличается от обычного программирования?",["Оно работает только в интернете","Правила выводятся из примеров","Ему не нужен компьютер"],1,"Человек даёт примеры, а закономерность находит алгоритм."],
+["Данные и обучение","<p>Модель учится так: делает предположение, сравнивает с правильным ответом и немного меняет свои числа, чтобы ошибиться меньше. Это повторяется тысячи раз.</p><p>Если в данных есть перекос, модель его повторит. Проверять её нужно на примерах, которых она не видела.</p>","Зачем проверять модель на новых примерах?",["Чтобы убедиться, что она не просто запомнила старые","Чтобы она работала быстрее","Чтобы уменьшить её размер"],0,"Запомнить ответы и понять закономерность это разные вещи."],
+["Нейронные сети","<p>Искусственный нейрон умножает входы на веса, складывает и выдаёт число. Один нейрон проводит только прямую границу, как в опыте наверху.</p><p>Много нейронов, соединённых слоями, могут выучить очень сложные формы, например очертания кошки на фото.</p>","Что меняется во время обучения нейрона?",["Входные данные","Цвет точек","Веса"],2,"Данные остаются теми же, подстраиваются веса."],
+["Языковые модели","<p>Большая языковая модель получает текст и предсказывает следующий токен, потом следующий, и так составляет ответ.</p><p>Она обучена на огромном количестве текстов, а затем дополнительно настроена, чтобы полезно отвечать на запросы.</p>","Как языковая модель составляет ответ?",["Копирует готовую страницу из интернета","Предсказывает текст по кусочкам","Спрашивает у человека"],1,"Ответ строится шаг за шагом, токен за токеном."],
+["Как писать запросы","<p>Хороший запрос говорит, <b>что</b> нужно, <b>для кого</b> и <b>в каком виде</b>.</p><p>Слабо: «Расскажи про космос».<br>Лучше: «Объясни ребёнку 10 лет, почему Луна меняет форму. Пять предложений и один пример с лампой».</p>","Какой запрос лучше?",["«Помоги с письмом»","«Напиши вежливое письмо соседу о ночном шуме, до 80 слов»","«Письмо!!!»"],1,"Есть адресат, тема, тон и объём."],
+["Ошибки и безопасность","<p>Модель может уверенно ошибаться: выдумать факт, цитату или ссылку. Важное проверяйте по надёжным источникам.</p><p>Не отправляйте в чат пароли, номера карт и чужие личные данные.</p>","Модель назвала точную дату и источник. Что делать?",["Поверить, раз звучит уверенно","Проверить по самому источнику","Спросить модель, уверена ли она, и на этом закончить"],1,"Уверенный тон не доказывает правоту."]];
+let done={};try{done=JSON.parse(localStorage.getItem("done"))||{}}catch(e){}
+if(typeof done!=="object")done={};
+const box=document.getElementById("lessons");
+function progress(){const n=L.filter((_,i)=>done[i]).length;prog.value=n;ptext.textContent="Пройдено "+n+" из "+L.length+". Урок засчитывается после верного ответа."}
+L.forEach((l,i)=>{
+const d=document.createElement("details");if(!i)d.open=true;
+d.innerHTML=`<summary><span class="n">${i+1}</span><span>${l[0]}</span><span class="done">${done[i]?"✓":""}</span></summary><div class="body">${l[1]}<div class="quiz"><b>${l[2]}</b><div></div><p role="status"></p></div></div>`;
+const opts=d.querySelector(".quiz div"),out=d.querySelector("[role=status]");
+l[3].forEach((t,j)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{
+opts.querySelectorAll("button").forEach(x=>x.className="");
+const ok=j===l[4];b.className=ok?"right":"wrong";
+out.textContent=ok?"Верно. "+l[5]:"Пока нет. Перечитайте урок и попробуйте ещё раз.";
+if(ok){done[i]=1;d.querySelector(".done").textContent="✓";try{localStorage.setItem("done",JSON.stringify(done))}catch(e){}progress()}};opts.appendChild(b)});
+box.appendChild(d)});
+progress();
+
+const cv=document.getElementById("cv"),g=cv.getContext("2d");
+let pts,w,steps,cls=0,timer=null;
+const start=()=>[[.15,.3,0],[.25,.55,0],[.3,.15,0],[.45,.3,0],[.12,.7,0],[.55,.12,0],[.5,.85,1],[.7,.65,1],[.85,.4,1],[.75,.88,1],[.9,.7,1],[.35,.9,1]];
+const prob=(x,y)=>1/(1+Math.exp(-(w[0]*(x-.5)+w[1]*(y-.5)+w[2])));
+function draw(){
+const s=getComputedStyle(document.documentElement),col=[s.getPropertyValue("--a"),s.getPropertyValue("--b")];
+g.clearRect(0,0,480,480);
+for(let i=0;i<40;i++)for(let j=0;j<40;j++){const p=prob((i+.5)/40,1-(j+.5)/40);g.globalAlpha=Math.abs(p-.5)*.6;g.fillStyle=col[p>.5?1:0];g.fillRect(i*12,j*12,12,12)}
+g.globalAlpha=1;
+pts.forEach(([x,y,c])=>{g.beginPath();g.arc(x*480,(1-y)*480,8,0,7);g.fillStyle=col[c];g.fill()});
+const ok=pts.filter(([x,y,c])=>(prob(x,y)>.5?1:0)===c).length;
+stat.textContent=`шагов: ${steps} · верно: ${ok} из ${pts.length} · веса: ${w.map(v=>v.toFixed(1)).join(" / ")}`}
+function step(){const d=[0,0,0];pts.forEach(([x,y,c])=>{const e=prob(x,y)-c;d[0]+=e*(x-.5);d[1]+=e*(y-.5);d[2]+=e});d.forEach((v,k)=>w[k]-=2*v/pts.length);steps++}
+function stop(){clearInterval(timer);timer=null;train.textContent="Обучать"}
+train.onclick=()=>{if(timer)return stop();train.textContent="Пауза";let n=0;timer=setInterval(()=>{for(let k=0;k<3;k++)step();draw();if(++n>100)stop()},40)};
+function reset(){stop();pts=start();w=[-3,1,0];steps=0;draw()}
+document.getElementById("reset").onclick=reset;
+[c0,c1].forEach((b,i)=>b.onclick=()=>{cls=i;c0.setAttribute("aria-pressed",!i);c1.setAttribute("aria-pressed",!!i)});
+cv.onclick=e=>{const r=cv.getBoundingClientRect();pts.push([(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height,cls]);draw()};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true});
+reset();
+</script>
+</body>
+</html>
