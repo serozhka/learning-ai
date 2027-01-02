@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- Защита: браузер загружает и запускает только файлы самого сайта -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ИИ для учёбы: 5 бесплатных уроков | Первый нейрон</title>
+<meta name="description" content="Пять бесплатных уроков: как учиться с ИИ, а не списывать. Готовые запросы для объяснений, конспектов, тестов, проверки ошибок и плана подготовки к экзамену.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header class="top"><nav aria-label="Разделы"><strong>Первый нейрон</strong><a href="index.html">Главная</a><a href="index.html#course">Курс</a><a href="#lessons5" aria-current="true">ИИ для учёбы</a></nav></header>
+<main>
+<section class="band cover"><div class="in"><div class="label">
+<p class="tet">Практикум</p>
+<h1>ИИ для учёбы</h1>
+<p>Пять бесплатных уроков о том, как учиться с ИИ, а не списывать. В каждом есть готовый запрос: впишите свою тему, скопируйте и вставьте в любой чат с ИИ.</p>
+<p class="muted">Перед началом узнайте, разрешает ли ваш преподаватель пользоваться ИИ и с какого возраста доступен выбранный сервис.</p>
+<ol class="toc">
+<li><a href="#l1">Репетитор, а не решебник</a></li>
+<li><a href="#l2">Конспект из длинного текста</a></li>
+<li><a href="#l3">Тест перед контрольной</a></li>
+<li><a href="#l4">Найди мою ошибку</a></li>
+<li><a href="#l5">План подготовки к экзамену</a></li>
+</ol>
+</div></div></section>
+<section class="band sq" id="lessons5"><div class="in">
+<h2>Пять уроков</h2>
+<p class="muted" id="ptext" role="status">Урок засчитывается после верного ответа.</p>
+<progress id="prog" max="5" value="0" aria-label="Пройдено уроков"></progress>
+<div class="stack">
+<article class="lesson" id="l1">
+<div class="page theory"><h3>1. Репетитор, а не решебник</h3>
+<p>Если попросить готовый ответ, задача будет решена, но на контрольной вы останетесь без помощника. Попросите ИИ <b>объяснить</b> и дать похожую задачу.</p>
+<p>Главная фраза запроса: «не показывай решение». С ней ИИ чаще подсказывает, а думаете вы.</p>
+<p><b>Частая ошибка.</b> Прочитать объяснение, кивнуть и закрыть чат. Понимание проверяет только задача, которую вы решили сами.</p>
+<svg class="doodle" viewBox="0 0 120 88" aria-hidden="true"><path d="M8 12h72v46H8zM44 58v10M26 80l18-12 18 12M18 24h30M18 34h20M18 44h26"/><circle cx="98" cy="40" r="9"/><path d="M82 82q0-26 16-26t16 26"/><path class="r" d="m90 54-26-18"/></svg></div>
+<div class="page work">
+<div class="demo"><b>Готовый запрос</b><p class="muted">Впишите своё, и запрос изменится.</p><div class="fields"><label>Кто вы<input type="text" data-f="1" value="8 класс" autocomplete="off"></label><label>Тема<input type="text" data-f="2" value="проценты" autocomplete="off"></label></div>
+<div class="prompt">Ты терпеливый репетитор. Мой уровень: <mark data-v="1">8 класс</mark>. Объясни тему «<mark data-v="2">проценты</mark>» простыми словами на одном примере из жизни. Потом дай мне похожую задачу, но не показывай решение. Дождись моего ответа и, если я ошибусь, подсказывай по одному шагу.</div>
+<div class="row"><button class="primary copy">Скопировать запрос</button></div><p class="copied" role="status"></p>
+<p><b>Задание.</b> Возьмите тему, которая не даётся прямо сейчас, и решите одну задачу до конца с подсказками.</p></div>
+<div class="quiz"><b>Какая просьба лучше помогает научиться?</b><div class="opts"><button>«Реши номер 214»</button><button data-ok>«Объясни способ и дай похожую задачу без решения»</button><button>«Напиши ответ покороче»</button></div><p role="status" data-why="Вы получаете объяснение и сразу пробуете сами."></p></div>
+</div></article>
+<article class="lesson" id="l2">
+<div class="page theory"><h3>2. Конспект из длинного текста</h3>
+<p>ИИ быстро сжимает параграф или статью. Чтобы он не добавлял лишнего от себя, вставьте сам текст и попросите <b>опираться только на него</b>.</p>
+<p>Потом выберите два пункта конспекта и найдите их в исходном тексте. Если пункта там нет, вычеркните его.</p>
+<p><b>Частая ошибка.</b> Написать только название книги и попросить конспект. Модель может пересказать по памяти и что-то выдумать.</p>
+<svg class="doodle" viewBox="0 0 120 88" aria-hidden="true"><path d="M10 6h46v76H10zM18 18h30M18 28h30M18 38h30M18 48h30M18 58h30M18 68h20M78 26h34v40H78zM85 38h20M85 46h20M85 54h12"/><path class="r" d="M60 46h13M68 40l6 6-6 6"/></svg></div>
+<div class="page work">
+<div class="demo"><b>Готовый запрос</b><p class="muted">Впишите своё, и запрос изменится.</p><div class="fields"><label>Тема текста<input type="text" data-f="1" value="фотосинтез" autocomplete="off"></label><label>Сколько главных мыслей<input type="text" data-f="2" value="5" autocomplete="off"></label></div>
+<div class="prompt">Ниже текст по теме «<mark data-v="1">фотосинтез</mark>». Сделай конспект. Главных мыслей: <mark data-v="2">5</mark>. Добавь определения важных терминов и 3 вопроса для самопроверки. Бери только то, что есть в тексте. Если чего-то в нём не хватает, так и напиши.
+
+Текст:
+(вставьте сюда текст)</div>
+<div class="row"><button class="primary copy">Скопировать запрос</button></div><p class="copied" role="status"></p>
+<p><b>Задание.</b> Сделайте конспект одного параграфа и сверьте два пункта с учебником.</p></div>
+<div class="quiz"><b>Как снизить риск выдумок в конспекте?</b><div class="opts"><button>Попросить писать увереннее</button><button>Назвать только автора книги</button><button data-ok>Вставить текст и сверить пункты с ним</button></div><p role="status" data-why="Исходный текст перед глазами, поэтому каждый пункт можно проверить."></p></div>
+</div></article>
+<article class="lesson" id="l3">
+<div class="page theory"><h3>3. Тест перед контрольной</h3>
+<p>Перечитывать легко, но полезнее <b>вспоминать</b>. Когда вы отвечаете на вопрос без подсказки, сразу видно, что вы знаете, а что только кажется знакомым.</p>
+<p>Просите задавать вопросы по одному. Иначе ИИ часто выдаёт весь список вместе с ответами.</p>
+<p><b>Частая ошибка.</b> Верить каждой оценке. Если ИИ не согласен с вами, а вы уверены, откройте учебник: ошибиться мог и он.</p>
+<svg class="doodle" viewBox="0 0 120 88" aria-hidden="true"><path d="M24 10h72v72H24zM46 4h28v12H46zM54 32h32M54 50h32M54 68h32M34 46h8v8h-8zM34 64h8v8h-8z"/><path class="r" d="m32 30 5 6 10-14"/></svg></div>
+<div class="page work">
+<div class="demo"><b>Готовый запрос</b><p class="muted">Впишите своё, и запрос изменится.</p><div class="fields"><label>Тема<input type="text" data-f="1" value="Отечественная война 1812 года" autocomplete="off"></label><label>Уровень<input type="text" data-f="2" value="9 класс" autocomplete="off"></label><label>Сколько вопросов<input type="text" data-f="3" value="7" autocomplete="off"></label></div>
+<div class="prompt">Проверь, как я знаю тему «<mark data-v="1">Отечественная война 1812 года</mark>». Уровень: <mark data-v="2">9 класс</mark>. Всего вопросов: <mark data-v="3">7</mark>, от простых к сложным. Задавай строго по одному и жди мой ответ. После каждого ответа скажи, верно ли, и коротко объясни. В конце назови, что мне стоит повторить.</div>
+<div class="row"><button class="primary copy">Скопировать запрос</button></div><p class="copied" role="status"></p>
+<p><b>Задание.</b> Пройдите тест без учебника и выпишите темы, где ошиблись.</p></div>
+<div class="quiz"><b>Почему вопросы лучше получать по одному?</b><div class="opts"><button data-ok>Чтобы успеть вспомнить ответ самому</button><button>Чтобы ИИ меньше уставал</button><button>Чтобы вопросы были длиннее</button></div><p role="status" data-why="Вы сначала вспоминаете, а уже потом видите объяснение."></p></div>
+</div></article>
+<article class="lesson" id="l4">
+<div class="page theory"><h3>4. Найди мою ошибку</h3>
+<p>Сначала решите сами, затем покажите решение. Попросите указать <b>место первой ошибки</b>, а исправить её оставьте себе.</p>
+<p>Так же можно проверять сочинение: пусть ИИ отметит слабые места, но не переписывает. Текст останется вашим.</p>
+<p><b>Частая ошибка.</b> Принять проверку за истину. В вычислениях ИИ тоже ошибается, поэтому подставьте ответ в условие или пересчитайте на калькуляторе.</p>
+<svg class="doodle" viewBox="0 0 120 88" aria-hidden="true"><path d="M12 8h64v74H12zM22 24h40M22 38h20M22 52h40M22 66h26"/><path class="r" d="M44 44q4-6 8 0t8 0"/><circle cx="84" cy="44" r="18"/><path d="m97 57 15 17"/></svg></div>
+<div class="page work">
+<div class="demo"><b>Готовый запрос</b><p class="muted">Впишите своё, и запрос изменится.</p><div class="fields"><label>Предмет<input type="text" data-f="1" value="алгебра" autocomplete="off"></label><label>Что проверяем<input type="text" data-f="2" value="решение уравнения" autocomplete="off"></label></div>
+<div class="prompt">Предмет: <mark data-v="1">алгебра</mark>. Ниже моя работа, в ней <mark data-v="2">решение уравнения</mark>. Не исправляй и не переписывай. Найди первую ошибку, назови строку и задай наводящий вопрос, но исправить её дай мне. Если ошибок нет, скажи об этом и объясни, как ты проверял.
+
+Условие:
+(вставьте условие)
+
+Моя работа:
+(вставьте работу)</div>
+<div class="row"><button class="primary copy">Скопировать запрос</button></div><p class="copied" role="status"></p>
+<p><b>Задание.</b> Найдите старую задачу с ошибкой и исправьте её только по подсказкам.</p></div>
+<div class="quiz"><b>ИИ написал, что в решении ошибок нет. Что дальше?</b><div class="opts"><button>Сдать, ведь он проверил</button><button data-ok>Подставить ответ в условие и убедиться</button><button>Попросить похвалить решение</button></div><p role="status" data-why="Независимая проверка надёжнее уверенного тона."></p></div>
+</div></article>
+<article class="lesson" id="l5">
+<div class="page theory"><h3>5. План подготовки к экзамену</h3>
+<p>«Составь план» даёт красивую, но чужую таблицу. Назовите <b>срок, время в день и слабые темы</b>, и план станет выполнимым.</p>
+<p>Просите возвращаться к темам через несколько дней: повторение с перерывами запоминается лучше, чем всё за один вечер.</p>
+<p><b>Частая ошибка.</b> Бросить план после пропуска. Напишите ИИ, что не успели, и попросите перестроить оставшиеся дни.</p>
+<svg class="doodle" viewBox="0 0 120 88" aria-hidden="true"><path d="M10 14h100v68H10zM10 32h100M30 6v14M90 6v14M35 32v50M60 32v50M85 32v50M10 57h100"/><path class="r" d="m16 44 5 6 9-12M42 44l5 6 9-12M92 64l12 12M104 64 92 76"/></svg></div>
+<div class="page work">
+<div class="demo"><b>Готовый запрос</b><p class="muted">Впишите своё, и запрос изменится.</p><div class="fields"><label>Экзамен<input type="text" data-f="1" value="биология" autocomplete="off"></label><label>Дней осталось<input type="text" data-f="2" value="7" autocomplete="off"></label><label>Минут в день<input type="text" data-f="3" value="40" autocomplete="off"></label><label>Слабые темы<input type="text" data-f="4" value="генетика, клетка" autocomplete="off"></label></div>
+<div class="prompt">Готовлюсь к экзамену. Предмет: <mark data-v="1">биология</mark>. Осталось дней: <mark data-v="2">7</mark>. Могу заниматься в день минут: <mark data-v="3">40</mark>. Слабые темы: <mark data-v="4">генетика, клетка</mark>. Составь план по дням: что изучить, что повторить и как себя проверить. Слабые темы повторяй несколько раз с перерывами. В последний день оставь только лёгкое повторение.</div>
+<div class="row"><button class="primary copy">Скопировать запрос</button></div><p class="copied" role="status"></p>
+<p><b>Задание.</b> Составьте план и сегодня же выполните первый день.</p></div>
+<div class="quiz"><b>Что делает план выполнимым?</b><div class="opts"><button>Красивая таблица</button><button>Как можно больше тем на день</button><button data-ok>Реальный срок, время и слабые темы</button></div><p role="status" data-why="План подстроен под вас, а не под среднего ученика."></p></div>
+</div></article>
+</div>
+<div class="row"><a class="cta" href="index.html#course">Узнать, как устроен ИИ</a></div>
+</div></section>
+</main>
+<footer><div class="in"><span class="hand">Первый нейрон</span><a class="cta" id="up" href="#">Наверх</a></div></footer>
+<script src="study.js"></script>
+</body>
+</html>
